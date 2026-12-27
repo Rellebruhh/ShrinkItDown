@@ -371,8 +371,10 @@ def run_tool(repo_root: Path, command: list[str]) -> None:
         )
 
 
-def scan_public_tree(out_dir: Path) -> None:
-    current_user = os.environ.get("USER", "")
+def scan_public_tree(out_dir: Path, *, source_user: str = "") -> None:
+    # Only new exports originate from this account. A reader's login may be an
+    # ordinary word in the archive (e.g. GitHub Actions uses "runner").
+    current_user = source_user
     extra_user_re = (
         re.compile(rf"\b{re.escape(current_user)}\b", re.IGNORECASE)
         if len(current_user) >= 4
@@ -657,7 +659,7 @@ def build_public_report(args: argparse.Namespace) -> None:
     }
     write_json(out_dir / "summary.json", summary)
 
-    scan_public_tree(out_dir)
+    scan_public_tree(out_dir, source_user="" if args.from_public else os.getenv("USER", ""))
     checksum_lines = compute_checksums(out_dir)
     (out_dir / "SHA256SUMS").write_text("\n".join(checksum_lines) + "\n", encoding="utf-8")
     local_verified = sum(
