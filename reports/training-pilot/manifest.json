@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "run_id": "scale-pilot-825k-s7",
+  "scope": "laptop_cpu_synthetic_pilot",
+  "evidence_status": "synthetic_dev_exercise_only_not_correctness_or_deployment_evidence",
+  "datasets": {
+    "corpus": "builtin-synthetic-v1",
+    "description": "Tiny built-in synthetic character-level corpora from training/data.hpp; project evaluation data is never loaded.",
+    "pretrain_train_examples": 24,
+    "pretrain_dev_examples": 4,
+    "tune_train_examples": 34,
+    "tune_dev_examples": 7
+  },
+  "environment": {
+    "machine": "x86_64",
+    "os": "Linux 7.0.0-56-generic",
+    "cpu_class": "11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz (8 logical CPUs)",
+    "threads_used": 1,
+    "scheduling": "nice -n 19",
+    "compiler": "c++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "cmake": "4.2.3",
+    "build_type": "Release",
+    "python": "3.14.4"
+  },
+  "provenance": {
+    "git_head": "ea7c3e3526f553d59f94b682b2dc676064241573",
+    "git_note": "training/ and evaluation/ are untracked in the working tree at this revision; source and binary SHA-256 digests below pin exact versions used.",
+    "sha256": {
+      "training/CMakeLists.txt": "e7d7ca1948af88a3ea618580915549ffab69fd465483474e3964964dcd179379",
+      "training/README.md": "e7208d9e186a517db98ae62586929d886f3ebd625810a0680408033fcf4a1df8",
+      "training/cli-test.cmake": "e059ec320b130fb60e595bc40586ec2afcead6fd590843fc2e9f4b5c8a48df88",
+      "training/data.hpp": "16737020f1d1d1c64eebb8ef447645ab6571933a851e0176116a68730b6b8ea8",
+      "training/model.cpp": "31ee8c3ea25b6963b4f30b1d9be5080dc8b9df407085b2ccf067a5bd0b2d13c9",
+      "training/model.hpp": "729a0fcd95c6e2b37fe076272b405bf8ca47a0766deef7cd2067438e288806d5",
+      "training/tests.cpp": "2b01f5daea34673e6115fd1cd3182580237f8bf6786f8dad837702b854f4044a",
+      "training/train.cpp": "8122bfe10d6d377bc8af7844bcb4f6ef2f5c7941b91a7e7e9bde9b303f34de8e",
+      "build/training/sid-train": "c0c61ab07215f317a3189a37a357cb44af1dd9d9cc6ba0d2dd907d5140db4e0e",
+      "evaluation/learning.py": "581390f083cafc47b899cd776ca0a6e69bbd90a4c81598a21909290a71ae5a66",
+      "evaluation/svg.py": "d8098d6cb7dacda960ef059f0704b5ce17912e18ed6db9888306b762b554653a"
+    }
+  },
+  "config": {
+    "format": 1,
+    "corpus": "builtin-synthetic-v1",
+    "seed": 7,
+    "width": 128,
+    "layers": 4,
+    "heads": 4,
+    "context": 96,
+    "vocabulary": 97,
+    "parameters": 825856,
+    "optimizer": "adam",
+    "gradient_clip_norm": 1,
+    "pretrain_steps": 200,
+    "tune_steps": 400,
+    "pretrain_learning_rate": 0.002,
+    "tune_learning_rate": 0.0015,
+    "log_interval": 10
+  },
+  "commands": [
+    {
+      "stage": "probe_pretrain_0_to_10",
+      "command": "nice -n 19 build/training/sid-train pilot runs/scale-pilot-825k-s7 200 400 128 7 4 4 96 --max-updates 10",
+      "updates_executed": 10,
+      "exit_status": 0,
+      "wall_s": 0.52,
+      "user_s": 0.45,
+      "sys_s": 0.03,
+      "cpu_pct": 92,
+      "max_rss_kib": 21332,
+      "result": "Saved pilot at 10 pretrain and 0 tuning updates"
+    },
+    {
+      "stage": "resume_pretrain_10_to_200",
+      "command": "nice -n 19 build/training/sid-train resume runs/scale-pilot-825k-s7 --max-updates 190",
+      "updates_executed": 190,
+      "exit_status": 0,
+      "wall_s": 6.40,
+      "user_s": 6.12,
+      "sys_s": 0.24,
+      "cpu_pct": 99,
+      "max_rss_kib": 30188,
+      "ms_per_update": 33.68,
+      "updates_per_s": 29.69,
+      "result": "Saved pilot at 200 pretrain and 0 tuning updates"
+    },
+    {
+      "stage": "resume_tune_0_to_400",
+      "command": "nice -n 19 build/training/sid-train resume runs/scale-pilot-825k-s7",
+      "updates_executed": 400,
+      "exit_status": 0,
+      "wall_s": 31.13,
+      "user_s": 29.79,
+      "sys_s": 1.30,
+      "cpu_pct": 99,
+      "max_rss_kib": 48116,
+      "ms_per_update": 77.83,
+      "updates_per_s": 12.85,
+      "result": "Completed pilot with 825856 parameters"
+    },
+    {
+      "stage": "render_learning_curve",
+      "command": "python3 evaluation/learning.py --run-id scale-pilot-825k-s7 --input runs/scale-pilot-825k-s7/learning.csv --out runs/scale-pilot-825k-s7/learning.svg",
+      "exit_status": 0
+    }
+  ],
+  "timing_totals": {
+    "budget_cap_s": 240,
+    "total_wall_s": 38.05,
+    "total_user_s": 36.36,
+    "total_sys_s": 1.57,
+    "peak_rss_kib": 48116,
+    "timeouts": 0,
+    "failures": 0
+  },
+  "checkpoints_excluded_binaries": {
+    "after_pretrain_10": {
+      "progress.sid": {
+        "sha256": "5b515350f256ba66988983345c19dd8e5cfacc8ffe888806b86551fd28fea16a"
+      }
+    },
+    "after_pretrain_200": {
+      "progress.sid": {
+        "sha256": "73b57148d930a37b15a2af1544d63ad0aefcc56a38767410583fb19864af0011"
+      },
+      "pretrain.sid": {
+        "bytes": 9910300,
+        "sha256": "2af1665c16d05a4ef60afabe42460c6e1b4dd728bcd2a3b058ac4a0604a4d513"
+      }
+    },
+    "final_after_tune_400": {
+      "progress.sid": {
+        "bytes": 9918344,
+        "sha256": "f28210bee3b1a8e799aa035bbd64f2610b0ebc57fc9c538bbff35ae5e3334cb4"
+      },
+      "pretrain.sid": {
+        "bytes": 9910300,
+        "sha256": "2af1665c16d05a4ef60afabe42460c6e1b4dd728bcd2a3b058ac4a0604a4d513",
+        "unchanged_across_tune": true
+      },
+      "tuned.sid": {
+        "bytes": 9910300,
+        "sha256": "e9403aaa2cf33aadf8ebf740d40ff67ac4080ce94988cfc31cc7c272d0b7c1de"
+      }
+    }
+  },
+  "learning_summary": {
+    "pretrain": {
+      "step_0_train_loss": 4.96274625537,
+      "step_0_dev_loss": 4.93693430593,
+      "best_dev_step": 50,
+      "best_dev_loss": 2.64130394288,
+      "end_step": 200,
+      "end_train_loss": 1.04010208483,
+      "end_dev_loss": 3.71126602623
+    },
+    "tune": {
+      "step_0_train_loss": 7.26319140661,
+      "step_0_dev_loss": 7.49168732044,
+      "best_dev_step": 60,
+      "best_dev_loss": 1.83569554845,
+      "end_step": 400,
+      "end_train_loss": 0.0760386658434,
+      "end_dev_loss": 4.12185558284
+    }
+  },
+  "validation_csv_summary": {
+    "initial": {
+      "pretrain_dev_loss": 4.93693430593,
+      "tune_dev_loss": 5.21384985413
+    },
+    "pretrain": {
+      "pretrain_dev_loss": 3.71126602623,
+      "tune_dev_loss": 7.49168732044
+    },
+    "tune": {
+      "pretrain_dev_loss": 8.02019618176,
+      "tune_dev_loss": 4.12185558284
+    }
+  },
+  "dev_predictions_summary": {
+    "n": 7,
+    "supported": 6,
+    "unsupported": 1,
+    "initial": { "valid_json_object": 0, "exact_match": 0 },
+    "pretrain": { "valid_json_object": 0, "exact_match": 0 },
+    "tune": { "valid_json_object": 1, "exact_match": 0, "empty_outputs": 2, "malformed_outputs": 4 },
+    "generate_cli_parity_tuned": "7/7"
+  },
+  "caveats": [
+    "All datasets are tiny built-in synthetic corpora (24 pretrain train, 4 pretrain dev, 34 tune train, 7 tune dev).",
+    "Synthetic dev losses and greedy decodes are pipeline/capacity exercises only, not actual task correctness or project evaluation evidence.",
+    "Single seed (seed=7), single run, no tuning sweep and no target-hardware (Arduino UNO Q) measurement.",
+    "Pause/resume was exercised at pretrain step 10 and the pretrain-to-tune boundary (200/0), but no separate uninterrupted control run was performed here to compare final checkpoint hashes byte-for-byte.",
+    "No binary checkpoints (*.sid) are published in reports/training-pilot/; only SHA-256 digests and byte sizes are recorded."
+  ]
+}

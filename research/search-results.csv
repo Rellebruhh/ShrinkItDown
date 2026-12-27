@@ -1,0 +1,21 @@
+search,index,query,total_results,rank,record,doi,title
+S01,OpenAlex,small language models function calling,511104,1,https://openalex.org/W7117163686,10.1145/3756681.3757001,"Small Models, Big Tasks: An Exploratory Empirical Study on Small Language Models for Function Calling"
+S01,OpenAlex,small language models function calling,511104,2,https://openalex.org/W4406139502,10.48550/arxiv.2501.02342,Optimizing Small Language Models for In-Vehicle Function-Calling
+S01,OpenAlex,small language models function calling,511104,3,https://openalex.org/W4404307471,10.48550/arxiv.2410.18890,Improving Small-Scale Large Language Models Function Calling for Reasoning Tasks
+S01,OpenAlex,small language models function calling,511104,4,https://openalex.org/W4416037399,10.18653/v1/2025.emnlp-industry.154,DispatchQA: A Benchmark for Small Function Calling Language Models in E-Commerce Applications
+S01,OpenAlex,small language models function calling,511104,5,https://openalex.org/W7106848015,10.48448/xwr1-py58,DispatchQA: A Benchmark for Small Function Calling Language Models in E-Commerce Applications
+S02,OpenAlex,post-training quantization calibration language models,16772,1,https://openalex.org/W7163887785,10.48550/arxiv.2606.06547,FAIR-Calib: Frontier-Aware Instability-Reweighted Calibration for Post-Training Quantization of Diffusion Large Language Models
+S02,OpenAlex,post-training quantization calibration language models,16772,2,https://openalex.org/W7203516841,,The impact of calibration corpus language on the post-training quantization of large language models: a controlled study with LLaMA 3 8B on the ENEM
+S02,OpenAlex,post-training quantization calibration language models,16772,3,https://openalex.org/W4402671893,10.18653/v1/2024.acl-long.544,On the Impact of Calibration Data in Post-training Quantization and Pruning
+S02,OpenAlex,post-training quantization calibration language models,16772,4,https://openalex.org/W4309591680,10.48550/arxiv.2211.10438,SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models
+S02,OpenAlex,post-training quantization calibration language models,16772,5,https://openalex.org/W4221159612,10.48550/arxiv.2203.05740,QDrop: Randomly Dropping Quantization for Extremely Low-bit Post-Training Quantization
+S03,OpenAlex,on-device language model inference,440831,1,https://openalex.org/W7123360348,10.1145/3788870,Sometimes Painful but Promising: Feasibility and Trade-Offs of On-Device Language Model Inference
+S03,OpenAlex,on-device language model inference,440831,2,https://openalex.org/W4386617904,10.48550/arxiv.2309.04255,LLMCad: Fast and Scalable On-device Large Language Model Inference
+S03,OpenAlex,on-device language model inference,440831,3,https://openalex.org/W4392490682,10.48550/arxiv.2403.01164,HeteGen: Heterogeneous Parallel Inference for Large Language Models on Resource-Constrained Devices
+S03,OpenAlex,on-device language model inference,440831,4,https://openalex.org/W4402667006,10.18653/v1/2024.acl-demos.16,LinguaLinked: Distributed Large Language Model Inference on Mobile Devices
+S03,OpenAlex,on-device language model inference,440831,5,https://openalex.org/W7162770382,10.1145/3745756.3809243,VLMCache: Efficient On-Device Vision-Language Model Inference
+S04,OpenAlex,TinyStories,981,1,https://openalex.org/W4376652984,10.48550/arxiv.2305.07759,TinyStories: How Small Can Language Models Be and Still Speak Coherent English?
+S04,OpenAlex,TinyStories,981,2,https://openalex.org/W7155379263,10.57967/hf/8532,Stanza-TinyStories
+S04,OpenAlex,TinyStories,981,3,https://openalex.org/W7125487232,10.5281/zenodo.18347757,simop07/multilabel_classification: Multilabel text classification on TinyStories
+S04,OpenAlex,TinyStories,981,4,https://openalex.org/W7223158434,10.5281/zenodo.23538592,Trained checkpoints: spiking vs. transformer character-level language models on TinyStories
+S04,OpenAlex,TinyStories,981,5,https://openalex.org/W7222841258,10.5281/zenodo.23435514,"Orbital v1.4: selective helical state-space model, small-scale TinyStories comparison"

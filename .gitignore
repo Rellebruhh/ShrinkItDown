@@ -1,0 +1,26 @@
+# Local sources and private planning material
+/*.pdf
+/ShrinkItDown-research-plan.md
+.env
+.env.*
+!.env.example
+/.local/
+/build*/
+/runs/
+/models/
+/artifacts/
+*.gguf
+*.safetensors
+*.sid
+*.ckpt
+*.pt
+*.o
+*.so
+*.olean
+.lake/
+__pycache__/
+*.py[cod]
+.venv/
+.vscode/
+.idea/
+.DS_Store

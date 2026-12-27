@@ -1,0 +1,7 @@
+{"request":"Read the temperature in room 2.","expected":{"tool":"temperature","room":2}}
+{"request":"Tell me the humidity for room 1.","expected":{"tool":"humidity","room":1}}
+{"request":"Show the humidity reading for room 3.","expected":{"tool":"humidity","room":3}}
+{"request":"Please switch off the room 1 light.","expected":{"tool":"light","room":1,"on":false}}
+{"request":"Make the light in room 3 come on.","expected":{"tool":"light","room":3,"on":true}}
+{"request":"Could you darken room 2?","expected":{"tool":"light","room":2,"on":false}}
+{"request":"Play a song in room 1.","expected":{"tool":"none"}}

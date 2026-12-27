@@ -1,0 +1,16 @@
+{"id":"d01","group":"temp-a","prompt":"How warm is Room 2?","expected":{"tool":"temperature","room":2}}
+{"id":"d02","group":"humidity-a","prompt":"Check how humid it is in Room 3.","expected":{"tool":"humidity","room":3}}
+{"id":"d03","group":"on-a","prompt":"Switch on the light in Room 1.","expected":{"tool":"light","room":1,"on":true}}
+{"id":"d04","group":"off-a","prompt":"Room 2 is empty. Turn its light off.","expected":{"tool":"light","room":2,"on":false}}
+{"id":"d05","group":"temp-b","prompt":"Read the Room 3 thermometer, please.","expected":{"tool":"temperature","room":3}}
+{"id":"d06","group":"humidity-b","prompt":"What is the humidity level in Room 1?","expected":{"tool":"humidity","room":1}}
+{"id":"d07","group":"on-b","prompt":"Please light up Room 2.","expected":{"tool":"light","room":2,"on":true}}
+{"id":"d08","group":"off-b","prompt":"Switch the Room 3 light off.","expected":{"tool":"light","room":3,"on":false}}
+{"id":"d09","group":"temp-c","prompt":"Room 1 temperature reading, please.","expected":{"tool":"temperature","room":1}}
+{"id":"d10","group":"humidity-c","prompt":"Get the humidity reading for Room 2.","expected":{"tool":"humidity","room":2}}
+{"id":"d11","group":"on-c","prompt":"In Room 3, turn on the light.","expected":{"tool":"light","room":3,"on":true}}
+{"id":"d12","group":"off-c","prompt":"Please leave the light in Room 1 off.","expected":{"tool":"light","room":1,"on":false}}
+{"id":"d13","group":"none-a","prompt":"Play some music in Room 1.","expected":{"tool":"none"}}
+{"id":"d14","group":"none-b","prompt":"What time is it?","expected":{"tool":"none"}}
+{"id":"d15","group":"none-c","prompt":"Turn on the light.","expected":{"tool":"none"}}
+{"id":"d16","group":"none-d","prompt":"Can you tell me if Room 2 is occupied?","expected":{"tool":"none"}}

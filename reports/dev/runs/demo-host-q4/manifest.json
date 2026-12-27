@@ -1,0 +1,107 @@
+{
+  "run_id": "demo-host-q4",
+  "sample": "dev",
+  "revision": "ea7c3e3526f553d59f94b682b2dc676064241573-dev",
+  "model_sha256": "2439c879e822c9326d9702d8d620e7397b6dd10b3ea2dc8f1a555a0ff1fd9e58",
+  "model_bytes": 77576000,
+  "cases_sha256": "7ff9fa70bf08f873fcfe43a14b1a454753bfd4c69819b1fe16ffde8cb08ca729",
+  "runner_sha256": "989078bbabf6324f4c05917874b9aa2c00f6e21b30dfb725f698b6be3b15e015",
+  "server_sha256": "a4f3df7e29dd68de006985b7c5997badf38a2d088e2ecf1f50d83be6c31b589c",
+  "machine": "x86_64",
+  "os": "7.0.0-56-generic",
+  "utc": "2026-12-27T09:04:58.158804+00:00",
+  "memory_before_kib": {
+    "MemTotal": 7289752,
+    "MemAvailable": 2693864,
+    "SwapTotal": 5467312,
+    "SwapFree": 2755516
+  },
+  "repeats": 1,
+  "timeout_s": 90,
+  "settings": {
+    "n_predict": 40,
+    "temperature": 0,
+    "seed": 7,
+    "stream": true,
+    "cache_prompt": false
+  },
+  "system_prompt": "Convert the request to a tool call. Reply only in JSON. Rooms 1, 2 and 3 are valid. If no room or unsupported, return {\"tool\":\"none\"}.",
+  "examples": [
+    [
+      "Please tell me a joke.",
+      "{\"tool\":\"none\"}"
+    ],
+    [
+      "Get humidity from room 3.",
+      "{\"tool\":\"humidity\",\"room\":3}"
+    ],
+    [
+      "Turn the light on in room 2.",
+      "{\"tool\":\"light\",\"room\":2,\"on\":true}"
+    ],
+    [
+      "Show the temperature of room 1.",
+      "{\"tool\":\"temperature\",\"room\":1}"
+    ],
+    [
+      "Switch off the lamp in room 3.",
+      "{\"tool\":\"light\",\"room\":3,\"on\":false}"
+    ]
+  ],
+  "state": "completed",
+  "command": [
+    ".local/tools/x64/llama-server",
+    "--model",
+    ".local/models/q4.gguf",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "40453",
+    "--no-ui",
+    "-ngl",
+    "0",
+    "-c",
+    "512",
+    "-np",
+    "1",
+    "-t",
+    "2",
+    "-b",
+    "128",
+    "-ub",
+    "128",
+    "--cache-ram",
+    "0",
+    "--no-cache-idle-slots",
+    "--fit",
+    "off"
+  ],
+  "load_ms": 153.007,
+  "warmup": {
+    "id": "warmup",
+    "response": "{\"tool\":\"temperature\",\"room\":1,\"on\":true}",
+    "tokens": 14,
+    "status": "ok",
+    "ttft_ms": 235.743,
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 207,
+      "prompt_ms": 234.275,
+      "prompt_per_token_ms": 1.1317632850241546,
+      "prompt_per_second": 883.5769928502827,
+      "predicted_n": 14,
+      "predicted_ms": 75.843,
+      "predicted_per_token_ms": 5.834076923076923,
+      "predicted_per_second": 171.40672178052026
+    },
+    "latency_ms": 311.534
+  },
+  "peak_rss_kib": 207352,
+  "memory_after_kib": {
+    "MemTotal": 7289752,
+    "MemAvailable": 2442408,
+    "SwapTotal": 5467312,
+    "SwapFree": 2662096
+  },
+  "raw_sha256": "e4638c7ac546f4e850790f355e87cf2196b3836a588bc1b02637963bc4c892dd"
+}

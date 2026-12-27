@@ -1,0 +1,33 @@
+Choose one room tool per request. Reply with one JSON object and no additional text.
+Request: Give me the air temperature in room 1.
+Response: {"tool":"temperature","room":1}
+Request: Report the humidity of room 3.
+Response: {"tool":"humidity","room":3}
+Request: I want the lamp in room 2 switched on.
+Response: {"tool":"light","room":2,"on":true}
+Request: Make room 1 dark.
+Response: {"tool":"light","room":1,"on":false}
+Request: What is the air pressure in room 2?
+Response: {"tool":"none"}
+Request: Please provide the latest temperature information for room 2.
+Response: {"tool":"temperature","room":2}
+Request: I'd like to know the relative humidity in room 1.
+Response: {"tool":"humidity","room":1}
+Request: Activate the overhead light in room 3.
+Response: {"tool":"light","room":3,"on":true}
+Request: Lights out in room 2.
+Response: {"tool":"light","room":2,"on":false}
+Request: Raise the blinds in room 1.
+Response: {"tool":"none"}
+Request: Could I get a temperature measurement from room 3?
+Response: {"tool":"temperature","room":3}
+Request: What does the humidity sensor say for room 2?
+Response: {"tool":"humidity","room":2}
+Request: Make the lamp in room 1 shine.
+Response: {"tool":"light","room":1,"on":true}
+Request: Shut off the room 3 lighting.
+Response: {"tool":"light","room":3,"on":false}
+Request: Measure the air quality in the hall.
+Response: {"tool":"none"}
+Request: Please read a humidity value.
+Response: {"tool":"none"}

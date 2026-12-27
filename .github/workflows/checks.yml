@@ -1,0 +1,113 @@
+name: Checks
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      sanitize:
+        description: Enable AddressSanitizer and UndefinedBehaviorSanitizer for C++ tests
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: CMake C++17 and Python checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SID_SANITIZE: ${{ inputs.sanitize == true && 'ON' || 'OFF' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.10"
+
+      - name: Check shell syntax and published evidence
+        run: |
+          set -euo pipefail
+          for script in tools/*.sh; do bash -n "$script"; done
+          python3 tools/summarize.py --verify
+          (cd reports/training-pilot && sha256sum -c SHA256SUMS)
+          python3 tools/summarize.py --from-public
+          git diff --exit-code -- reports/dev
+
+      - name: Configure CMake
+        run: |
+          set -euo pipefail
+          cmake -S . -B build \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DBUILD_TESTING=ON \
+            -DSID_SANITIZE="$SID_SANITIZE" \
+            -DPython3_EXECUTABLE="$(command -v python3)"
+
+      - name: Build targets
+        run: |
+          set -euo pipefail
+          cmake --build build --parallel
+
+      - name: Run CTest
+        env:
+          ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: |
+          set -euo pipefail
+          ctest --test-dir build --output-on-failure
+
+  lean:
+    name: Lean 4.19.0 proof check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install verified elan release
+        run: |
+          set -euo pipefail
+          elan_version="v4.5.0"
+          elan_sha256="797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4"
+          elan_archive="elan-x86_64-unknown-linux-gnu.tar.gz"
+          elan_url="https://github.com/leanprover/elan/releases/download/${elan_version}/${elan_archive}"
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "$tmpdir"' EXIT
+          curl -fLSs --retry 2 --proto '=https' --proto-redir '=https' "$elan_url" -o "$tmpdir/$elan_archive"
+          printf '%s  %s\n' "$elan_sha256" "$tmpdir/$elan_archive" | sha256sum -c -
+          tar -xzf "$tmpdir/$elan_archive" -C "$tmpdir"
+          "$tmpdir/elan-init" -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          toolchain="$(tr -d '[:space:]' < formal/lean-toolchain)"
+          if [[ "$toolchain" != "leanprover/lean4:v4.19.0" ]]; then
+            echo "Unexpected toolchain in formal/lean-toolchain: $toolchain" >&2
+            exit 1
+          fi
+          elan toolchain install "$toolchain"
+          cd formal
+          lean --version
+
+      - name: Verify rounding proof
+        run: |
+          set -euo pipefail
+          cd formal
+          lean -j1 -DwarningAsError=true Rounding.lean
