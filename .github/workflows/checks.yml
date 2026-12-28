@@ -38,14 +38,11 @@ jobs:
         with:
           python-version: "3.10"
 
-      - name: Check shell syntax and published evidence
+      - name: Check Python and shell syntax
         run: |
           set -euo pipefail
+          python3 -m compileall -q tools evaluation tests
           for script in tools/*.sh; do bash -n "$script"; done
-          python3 tools/summarize.py --verify
-          (cd reports/training-pilot && sha256sum -c SHA256SUMS)
-          python3 tools/summarize.py --from-public
-          git diff --exit-code -- reports/dev
 
       - name: Configure CMake
         run: |
@@ -68,6 +65,16 @@ jobs:
         run: |
           set -euo pipefail
           ctest --test-dir build --output-on-failure
+
+      - name: Verify synthetic data separation and control scores
+        run: |
+          set -euo pipefail
+          build/training/sid-train export-corpus build/synthetic-v2 --corpus synthetic-v2
+          python3 tools/check_splits.py build/synthetic-v2
+          python3 tools/score_rules.py
+          build/training/sid-train pilot build/pair/scratch-s7 0 2 8 7 1 2 96 --corpus synthetic-v2
+          build/training/sid-train pilot build/pair/pretrain-s7 2 2 8 7 1 2 96 --corpus synthetic-v2
+          python3 tools/compare_pretraining.py --root build/pair
 
   lean:
     name: Lean 4.19.0 proof check

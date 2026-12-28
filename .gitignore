@@ -24,3 +24,20 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+
+# Keep local study material, device logs and credentials out of releases.
+/reports/
+/research/
+/paper/
+/private/
+/docs/manuscript.md
+/docs/reading-guide.md
+/tools/summarize.py
+*.local.md
+*.bundle
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.pytest_cache/
